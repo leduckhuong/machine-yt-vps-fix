@@ -9,7 +9,7 @@ ump.spsrejectfailure
 HTML5_SPS_UMP_STATUS_REJECTED
 ```
 
-Trên VPS đã kiểm thử, lỗi xuất hiện ở `Etc/UTC`. Đổi múi giờ sang `Europe/London` làm video phát vượt 9 phút không còn lỗi. Đây là lỗi tương thích phiên phát SABR/UMP của YouTube; không phải mọi lỗi phát video đều có cùng nguyên nhân.
+Trên VPS đã kiểm thử, lỗi xuất hiện ở `Etc/UTC`. Đổi múi giờ sang `Europe/London` làm video phát vượt 9 phút không còn lỗi; `America/New_York` cũng đã được kiểm tra phát qua 110 giây không lỗi. Script mặc định dùng `America/New_York` để phù hợp với VPS có IP Mỹ. Đây là lỗi tương thích phiên phát SABR/UMP của YouTube; không phải mọi lỗi phát video đều có cùng nguyên nhân.
 
 ## Cài và chạy nhanh
 
@@ -23,7 +23,7 @@ Sau đó **tải lại tab YouTube** và xem thử ít nhất 60–90 giây. N�
 
 Script mặc định:
 
-- Đặt múi giờ `Europe/London` bằng `timedatectl`.
+- Đặt múi giờ `America/New_York` bằng `timedatectl`.
 - Lưu múi giờ cũ tại `/var/lib/machine-yt-vps-fix/state.conf`.
 - Khởi động lại `yt-controller-agent.service` nếu dịch vụ này tồn tại.
 - Không cài thêm package và không kill Chrome thông thường.
@@ -42,8 +42,17 @@ sudo ./fix-youtube-vps.sh
 Chọn múi giờ IANA khác:
 
 ```bash
-sudo ./fix-youtube-vps.sh --timezone Asia/Ho_Chi_Minh
+sudo ./fix-youtube-vps.sh --timezone America/Los_Angeles
 ```
+
+Các múi giờ Mỹ thường dùng:
+
+| Vị trí IP | Timezone |
+|---|---|
+| Miền Đông: New York, Florida, Virginia | `America/New_York` |
+| Miền Trung: Texas, Chicago | `America/Chicago` |
+| Miền Núi: Colorado, Denver | `America/Denver` |
+| Bờ Tây: California, Oregon, Washington | `America/Los_Angeles` |
 
 Xem trạng thái, không thay đổi hệ thống:
 
@@ -104,7 +113,7 @@ Script này **không xử lý**:
 
 ## Lưu ý về múi giờ
 
-`Europe/London` là UTC+0 vào mùa đông và có DST vào mùa hè. Việc đổi múi giờ không làm thay đổi Unix timestamp hay giờ UTC thực của máy, nhưng có thể thay đổi giờ hiển thị trong log. Dùng `--restore` nếu cần quay lại.
+`America/New_York` là UTC−5 vào mùa đông và UTC−4 vào mùa hè. Việc đổi múi giờ không làm thay đổi Unix timestamp hay giờ UTC thực của máy, nhưng có thể thay đổi giờ hiển thị trong log. Nếu biết vị trí IP, nên chọn múi giờ gần vùng đó. Dùng `--restore` nếu cần quay lại.
 
 ## License
 

@@ -4,7 +4,7 @@ set -Eeuo pipefail
 # Mitigate YouTube UMP/SABR playback rejection around 43–45 seconds on some
 # Linux VPS sessions whose browser runs in a year-round UTC time zone.
 
-DEFAULT_TIMEZONE="Europe/London"
+DEFAULT_TIMEZONE="America/New_York"
 STATE_FILE="${STATE_FILE:-/var/lib/machine-yt-vps-fix/state.conf}"
 AGENT_SERVICE="yt-controller-agent.service"
 ACTION="fix"
@@ -19,7 +19,7 @@ Usage:
   ./fix-youtube-vps.sh --show
 
 Options:
-  -t, --timezone ZONE   IANA time zone to apply (default: Europe/London)
+  -t, --timezone ZONE   IANA time zone to apply (default: America/New_York)
       --restore         Restore the time zone saved before the first fix
       --show            Show current and saved time zones without changes
       --no-agent-restart
